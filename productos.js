@@ -333,20 +333,9 @@ function crearElementoProducto(producto, indice = 0) {
         </div>
     `;
     
-    // Agregar event listener para manejar el click en toda la etiqueta
-    productoLink.addEventListener('click', function(e) {
-        // Si el click es en el botón, no hacer nada (el botón ya maneja su propio click)
-        if (e.target.classList.contains('producto-btn') || e.target.closest('.producto-btn')) {
-            return;
-        }
-        
-        // Prevenir el comportamiento por defecto del enlace
-        e.preventDefault();
-        
-        // Redirigir a la página del producto
-        verDetallesProducto(producto.id);
-    });
-    
+    // El enlace conserva su href real /producto/<slug>. La navegación nativa
+    // evita depender del arreglo `productos` para abrir la ficha y funciona
+    // también al abrir el enlace en otra pestaña o copiar su dirección.
     return productoLink;
 }
 
