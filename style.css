@@ -10546,3 +10546,79 @@ body.buscador-panel-abierto .nav-buscador input[type="search"]::-moz-search-clea
     }
 
 }
+
+/* Copos navideños: dos capas ligeras, siempre por encima del contenido y sin
+   capturar clics. La navegación y los controles flotantes quedan por delante. */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1450;
+    background-repeat: repeat;
+    will-change: background-position;
+}
+
+body::before {
+    opacity: .48;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.95) 0 1.5px, rgba(154,177,192,.55) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255,255,255,.9) 0 1px, rgba(154,177,192,.48) 1.6px, transparent 2.5px),
+        radial-gradient(circle, rgba(255,255,255,.95) 0 1.5px, rgba(154,177,192,.5) 2px, transparent 3px);
+    background-size: 190px 230px, 250px 290px, 310px 260px;
+    background-position: 12px 0, 94px 36px, 170px 120px;
+    animation: nutrigan-nieve-cae-cerca 18s linear infinite;
+}
+
+body::after {
+    z-index: 1451;
+    opacity: .32;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.95) 0 2px, rgba(154,177,192,.5) 2.5px, transparent 3.5px),
+        radial-gradient(circle, rgba(255,255,255,.92) 0 1px, rgba(154,177,192,.48) 1.6px, transparent 2.5px);
+    background-size: 270px 310px, 360px 340px;
+    background-position: 80px 15px, 210px 180px;
+    animation: nutrigan-nieve-cae-lejos 27s linear infinite;
+}
+
+@keyframes nutrigan-nieve-cae-cerca {
+    from { background-position-y: 0, 36px, 120px; }
+    to { background-position-y: 230px, 326px, 380px; }
+}
+
+@keyframes nutrigan-nieve-cae-lejos {
+    from { background-position-y: 15px, 180px; }
+    to { background-position-y: 325px, 520px; }
+}
+
+/* Un poco de nieve se queda en el borde superior del botón de WhatsApp. */
+.whatsapp-float::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -3px;
+    left: 5%;
+    width: 90%;
+    height: 12px;
+    background:
+        radial-gradient(ellipse at 18% 72%, #fff 0 4px, transparent 4.5px),
+        radial-gradient(ellipse at 76% 75%, #fff 0 3px, transparent 3.5px),
+        linear-gradient(#fff, #eaf3f7);
+    clip-path: polygon(0 54%, 12% 38%, 24% 54%, 37% 30%, 49% 53%, 61% 36%, 74% 56%, 86% 34%, 100% 48%, 100% 100%, 0 100%);
+    filter: drop-shadow(0 2px 2px rgba(72, 103, 120, .25));
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    body::before { opacity: .38; }
+    body::after { opacity: .24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+        display: none;
+    }
+}
